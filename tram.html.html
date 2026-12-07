@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Khám phá du lịch Việt Nam</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f0f7f4;
+}
+header {
+    background: #087e73;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+nav {
+    background: #05665e;
+    padding: 15px;
+    text-align: center;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+}
+.container {
+    width: 90%;
+    margin: auto;
+}
+h2 {
+    color: #087e73;
+    text-align: center;
+}
+.login {
+    width: 350px;
+    background: white;
+    margin: 60px auto;
+    padding: 25px;
+    border-radius: 10px;
+}
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    box-sizing: border-box;
+}
+button {
+    background: #087e73;
+    color: white;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+}
+.card {
+    width: 30%;
+    display: inline-block;
+    vertical-align: top;
+    background: white;
+    margin: 1%;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+.card p, .card h3 {
+    padding: 0 12px;
+}
+.price {
+    color: #d66b25;
+    font-weight: bold;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+th, td {
+    border: 1px solid #aaa;
+    padding: 12px;
+    text-align: center;
+}
+th {
+    background: #087e73;
+    color: white;
+}
+.video {
+    width: 80%;
+    height: 400px;
+    display: block;
+    margin: auto;
+}
+footer {
+    background: #087e73;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TRANG ĐĂNG NHẬP -->
+<div id="dangnhap">
+    <div class="login">
+        <h2>ĐĂNG NHẬP</h2>
+
+        <form onsubmit="return dangNhap()">
+            Tên đăng nhập:
+            <input type="text" id="tenDN" required>
+
+            Mật khẩu:
+            <input type="password" id="mkDN" required>
+
+            <button type="submit" style="width:100%">
+                Đăng nhập
+            </button>
+        </form>
+
+        <p>Chưa có tài khoản?
+        <a href="#" onclick="hienDangKy()">Đăng ký ngay</a></p>
+    </div>
+</div>
+
+<!-- TRANG ĐĂNG KÝ -->
+<div id="dangky" style="display:none">
+    <div class="login">
+        <h2>ĐĂNG KÝ TÀI KHOẢN</h2>
+
+        <form onsubmit="return dangKy()">
+            Họ và tên:
+            <input type="text" id="hoTen" required>
+
+            Tên đăng nhập:
+            <input type="text" id="tenDK" required>
+
+            Mật khẩu:
+            <input type="password" id="mkDK" required>
+
+            Nhập lại mật khẩu:
+            <input type="password" id="mkLai" required>
+
+            <button type="submit" style="width:100%">
+                Đăng ký
+            </button>
+        </form>
+
+        <p>Đã có tài khoản?
+        <a href="#" onclick="hienDangNhap()">Đăng nhập</a></p>
+    </div>
+</div>
+
+<!-- TRANG CHỦ -->
+<div id="trangchu" style="display:none">
+
+<header>
+    <h1>KHÁM PHÁ DU LỊCH VIỆT NAM</h1>
+    <p>Hành trình khám phá vẻ đẹp quê hương</p>
+</header>
+
+<nav>
+    <a href="#diadiem">Địa điểm</a>
+    <a href="#banggia">Bảng giá</a>
+    <a href="#datve">Đặt vé</a>
+    <a href="#" onclick="dangXuat()">Đăng xuất</a>
+</nav>
+
+<div class="container">
+
+<h2 id="diadiem">ĐỊA ĐIỂM DU LỊCH NỔI BẬT</h2>
+
+<div class="card">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ha_Long_Bay,_Vietnam.jpg">
+<h3>Vịnh Hạ Long</h3>
+<p>Quảng Ninh - nổi tiếng với những đảo đá vôi tuyệt đẹp.</p>
+<p class="price">Từ 290.000đ</p>
+</div>
+
+<div class="card">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Japanese_covered_bridge,_H%E1%BB%99i_An.jpg">
+<h3>Phố cổ Hội An</h3>
+<p>Đà Nẵng - nổi bật với những ngôi nhà cổ và Chùa Cầu.</p>
+<p class="price">80.000đ/người</p>
+</div>
+
+<div class="card">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Golden_Bridge,_Ba_Na_Hills,_Vietnam.jpg">
+<h3>Bà Nà Hills</h3>
+<p>Đà Nẵng - nổi tiếng với công trình Cầu Vàng.</p>
+<p class="price">1.000.000đ/người</p>
+</div>
+
+<div class="card">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vietnam,_Hue,_Imperial_City_of_Hue.jpg">
+<h3>Đại Nội Huế</h3>
+<p>Huế - công trình kiến trúc lịch sử triều Nguyễn.</p>
+<p class="price">200.000đ/người</p>
+</div>
+
+<div class="card">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Trang_An_Landscape_Complex,_Ninh_Binh_Province,_Vietnam,_20240202_1429_5277.jpg">
+<h3>Tràng An</h3>
+<p>Ninh Bình - nổi tiếng với núi đá vôi và sông nước.</p>
+<p class="price">300.000đ/người</p>
+</div>
+
+<div class="card">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/CuChiTunnelEntrance.JPG">
+<h3>Địa đạo Củ Chi</h3>
+<p>TP. Hồ Chí Minh - di tích lịch sử nổi tiếng.</p>
+<p class="price">35.000đ/người</p>
+</div>
+
+<h2 id="banggia">BẢNG GIÁ VÉ DU LỊCH</h2>
+
+<table>
+<tr>
+<th>STT</th>
+<th>Địa danh</th>
+<th>Giá vé</th>
+</tr>
+<tr><td>1</td><td>Vịnh Hạ Long</td><td>290.000đ</td></tr>
+<tr><td>2</td><td>Phố cổ Hội An</td><td>80.000đ</td></tr>
+<tr><td>3</td><td>Bà Nà Hills</td><td>1.000.000đ</td></tr>
+<tr><td>4</td><td>Đại Nội Huế</td><td>200.000đ</td></tr>
+<tr><td>5</td><td>Tràng An</td><td>300.000đ</td></tr>
+<tr><td>6</td><td>Địa đạo Củ Chi</td><td>35.000đ</td></tr>
+</table>
+
+
+
+<h2 id="datve">ĐĂNG KÝ VÉ DU LỊCH</h2>
+
+<form onsubmit="datVe(event)">
+    Họ và tên:
+    <input type="text" id="hoten" required>
+
+    Địa điểm:
+    <select id="diadiemDat">
+        <option>Vịnh Hạ Long</option>
+        <option>Phố cổ Hội An</option>
+        <option>Bà Nà Hills</option>
+        <option>Đại Nội Huế</option>
+        <option>Tràng An</option>
+        <option>Địa đạo Củ Chi</option>
+    </select>
+
+    Ngày tham quan:
+    <input type="date" id="ngay" required>
+
+    Số lượng vé:
+    <input type="number" id="sove" min="1" required>
+
+    Phương thức thanh toán:
+    <select id="thanhtoan">
+        <option>Tiền mặt</option>
+        <option>Chuyển khoản</option>
+    </select>
+
+    <button type="submit">Đăng ký vé</button>
+</form>
+
+</div>
+
+<footer>
+    <p>WEBSITE KHÁM PHÁ DU LỊCH VIỆT NAM</p>
+    <p>Bài thực hành môn Tin học 12</p>
+</footer>
+
+</div>
+
+<script>
+
+// Hiện trang đăng ký
+function hienDangKy() {
+    document.getElementById("dangnhap").style.display = "none";
+    document.getElementById("dangky").style.display = "block";
+}
+
+// Quay lại đăng nhập
+function hienDangNhap() {
+    document.getElementById("dangky").style.display = "none";
+    document.getElementById("dangnhap").style.display = "block";
+}
+
+// Đăng ký tài khoản
+function dangKy() {
+    var ten = document.getElementById("tenDK").value;
+    var mk = document.getElementById("mkDK").value;
+    var mkLai = document.getElementById("mkLai").value;
+
+    if (mk !== mkLai) {
+        alert("Mật khẩu không trùng khớp!");
+        return false;
+    }
+
+    var taikhoan = {
+        ten: ten,
+        mk: mk
+    };
+
+    localStorage.setItem("taikhoan", JSON.stringify(taikhoan));
+
+    alert("Đăng ký thành công!");
+    hienDangNhap();
+
+    return false;
+}
+
+// Đăng nhập
+function dangNhap() {
+    var ten = document.getElementById("tenDN").value;
+    var mk = document.getElementById("mkDN").value;
+
+    var tk = JSON.parse(localStorage.getItem("taikhoan"));
+
+    if (tk && ten === tk.ten && mk === tk.mk) {
+        document.getElementById("dangnhap").style.display = "none";
+        document.getElementById("trangchu").style.display = "block";
+    } else {
+        alert("Tên đăng nhập hoặc mật khẩu không đúng!");
+    }
+
+    return false;
+}
+
+// Đăng xuất
+function dangXuat() {
+    document.getElementById("trangchu").style.display = "none";
+    document.getElementById("dangnhap").style.display = "block";
+}
+
+// Đặt vé
+function datVe(event) {
+    event.preventDefault();
+
+    alert("Đăng ký vé thành công!\n"
+    + "Họ tên: " + document.getElementById("hoten").value
+    + "\nĐịa điểm: " + document.getElementById("diadiemDat").value
+    + "\nNgày đi: " + document.getElementById("ngay").value
+    + "\nSố vé: " + document.getElementById("sove").value
+    + "\nThanh toán: " + document.getElementById("thanhtoan").value
+    + "\n");
+}
+
+</script>
+
+</body>
+</html>
